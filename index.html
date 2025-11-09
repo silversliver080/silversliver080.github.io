@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Combat Power Comparison Platform</title>
+    <!-- 国内CDN：Bootstrap 5（样式与响应式） -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 国内CDN：Chart.js（雷达图生成，稳定CDN） -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 移除思源字体，使用系统默认本地字体 -->
+    <style>
+        body {
+            /* 系统默认无衬线字体组合，无需下载，本地直接可用 */
+            font-family: 'Arial', 'Helvetica', 'sans-serif';
+            background-color: #f8f9fa;
+        }
+        .section-title {
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .character-card {
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .character-card:hover {
+            transform: translateY(-5px);
+        }
+        .radar-container {
+            height: 400px;
+            margin: 20px 0;
+        }
+        .analysis-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">Character Combat Power Comparison Platform</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#coverage">Character Coverage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quantification">Combat Power Quantification</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#comparison">Comparison Tools</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <!-- 1. 全球角色覆盖模块 -->
+        <section id="coverage" class="mb-10">
+            <h2 class="section-title">Global Character Coverage: Breaking the Barriers of Dimensions and Categories</h2>
+            <p class="mb-4">Integrate superpowered character resources from three major global fields: anime, games, and movies. From classic IPs to hidden powerhouses in niche works, we've built a comprehensive and up-to-date character database.</p>
+            
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <!-- 动漫角色 -->
+                <div class="col">
+                    <div class="card character-card h-100">
+                        <img src="./images/naruto.jpg" class="card-img-top" alt="Uzumaki Naruto" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Uzumaki Naruto (Anime)</h5>
+                            <p class="card-text">Protagonist of <em>Naruto</em>, possessing the power of the Nine-Tails. Skilled in Rasengan series moves with extremely strong combat effectiveness.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card character-card h-100">
+                        <img src="./images/sasuke.jpg" class="card-img-top" alt="Uchiha Sasuke" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Uchiha Sasuke (Anime)</h5>
+                            <p class="card-text">Core character of <em>Naruto</em>, sole survivor of the Uchiha clan. Master of Sharingan and Lightning Release jutsu.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card character-card h-100">
+                        <img src="./images/eren.jpg" class="card-img-top" alt="Eren Yeager" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Eren Yeager (Anime)</h5>
+                            <p class="card-text">Protagonist of <em>Attack on Titan</em>, wielding the power of the Founding, Attack, and War Hammer Titans. A niche and highly popular character.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 电影角色 -->
+                <div class="col">
+                    <div class="card character-card h-100">
+                        <img src="./images/ironman.jpg" class="card-img-top" alt="Iron Man" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Iron Man (Movie)</h5>
+                            <p class="card-text">Core member of <em>The Avengers</em>. Relying on high-tech armor, he integrates offense and defense with excellent tactical thinking.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card character-card h-100">
+                        <img src="./images/captain.jpg" class="card-img-top" alt="Captain America" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Captain America (Movie)</h5>
+                            <p class="card-text">Member of <em>The Avengers</em>, enhanced by the Super Soldier Serum. Skilled in hand-to-hand combat and shield tactics.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 游戏角色 -->
+                <div class="col">
+                    <div class="card character-card h-100">
+                        <img src="./images/zhongli.jpg" class="card-img-top" alt="Zhongli" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Zhongli (Game)</h5>
+                            <p class="card-text">Geo Archon in <em>Genshin Impact</em>, with top-tier defense and control abilities, possessing petrification and large-scale Geo damage skills.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 多维度战力量化模块 -->
+        <section id="quantification" class="mb-10">
+            <h2 class="section-title">Multi-Dimensional Combat Power Quantification: Say Goodbye to "Vague Combat Power Debates"</h2>
+            <p class="mb-4">A scientific combat power evaluation system that accurately quantifies characters' abilities from six core dimensions with transparent and traceable data sources.</p>
+            
+            <div class="row mb-6">
+                <!-- 维度说明 -->
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">Basic Attributes (Hard Power)</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li>• Strength: Upper limit of physical attack</li>
+                                <li>• Speed: Movement and reaction speed</li>
+                                <li>• Defense: Physical and energy resistance</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="card-title mb-0">Special Abilities (Differentiated Advantages)</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li>• Energy Manipulation: Chakra, magic, telekinesis, etc.</li>
+                                <li>• Skill Strength: Destructive power of ultimate moves, cooldown time</li>
+                                <li>• Endurance: Energy recovery speed, anti-fatigue ability</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="card-title mb-0">Actual Combat Performance (Correction Factors)</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li>• Battle Records: Win rate, opponent strength</li>
+                                <li>• Environmental Adaptability: Combat power fluctuations in land, air, underwater and other scenarios</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- 示例角色数据 -->
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="card-title mb-0">Example: Naruto's Combat Power Data</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-sm">
+                                <tbody>
+                                    <tr><td>Strength</td><td>92</td><td>Energy Manipulation</td><td>98</td></tr>
+                                    <tr><td>Speed</td><td>95</td><td>Skill Strength</td><td>96</td></tr>
+                                    <tr><td>Defense</td><td>88</td><td>Endurance</td><td>99</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 灵活对比工具模块 -->
+        <section id="comparison">
+            <h2 class="section-title">Flexible Comparison Tools: Meet Diverse Needs</h2>
+            <p class="mb-4">One-on-one precise comparison, generating combat power radar charts and simulated battle analysis to intuitively show character strengths and weaknesses.</p>
+            
+            <div class="card mb-5">
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <!-- 角色选择 -->
+                        <div class="col-md-5">
+                            <div class="row g-3">
+                                <div class="col">
+                                    <label for="char1" class="form-label">Select Character 1</label>
+                                    <select id="char1" class="form-select">
+                                        <option value="naruto">Uzumaki Naruto</option>
+                                        <option value="sasuke">Uchiha Sasuke</option>
+                                        <option value="ironman">Iron Man</option>
+                                        <option value="captain">Captain America</option>
+                                        <option value="zhongli">Zhongli</option>
+                                        <option value="eren">Eren Yeager</option>
+                                    </select>
+                                </div>
+                                <div class="col">
+                                    <label for="char2" class="form-label">Select Character 2</label>
+                                    <select id="char2" class="form-select">
+                                        <option value="sasuke">Uchiha Sasuke</option>
+                                        <option value="naruto">Uzumaki Naruto</option>
+                                        <option value="captain">Captain America</option>
+                                        <option value="ironman">Iron Man</option>
+                                        <option value="eren">Eren Yeager</option>
+                                        <option value="zhongli">Zhongli</option>
+                                    </select>
+                                </div>
+                                <div class="col align-self-end">
+                                    <button id="compareBtn" class="btn btn-primary w-100">Start Comparison</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 雷达图展示 -->
+                    <div class="radar-container">
+                        <canvas id="combatRadarChart"></canvas>
+                    </div>
+
+                    <!-- 模拟对战分析 -->
+                    <div class="analysis-card mt-4">
+                        <h5 class="text-primary mb-3">Simulated Battle Analysis</h5>
+                        <p id="battleAnalysis">Please select two characters and click "Start Comparison" to view detailed battle analysis...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 底部说明 -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">Character images should be placed in ./images folder | No additional font files required</p>
+        </div>
+    </footer>
+
+    <!-- 国内CDN：Bootstrap JS -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 确保页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 所有角色的战力数据（六大维度：Strength, Speed, Defense, Energy Manipulation, Skill Strength, Endurance）
+            const characterData = {
+                naruto: {
+                    name: "Uzumaki Naruto",
+                    stats: [92, 95, 88, 98, 96, 99],
+                    battleRecord: "Win rate 89%, opponents are mostly Kage-level powerhouses",
+                    adaptability: "Excellent performance on land/air, weak underwater ability",
+                    analysis: "Occupies an advantage with super strong endurance and large-scale ninjutsu from the Nine-Tails, extremely fast but relatively weak in defense"
+                },
+                sasuke: {
+                    name: "Uchiha Sasuke",
+                    stats: [90, 97, 90, 97, 98, 92],
+                    battleRecord: "Win rate 87%, good at single-handedly fighting high-difficulty opponents",
+                    adaptability: "Adaptable to all scenarios, ability enhanced in dark environments",
+                    analysis: "Precise prediction from Sharingan and high burst damage from Lightning Release/Susanoo, balanced offense and defense but weak endurance"
+                },
+                ironman: {
+                    name: "Iron Man",
+                    stats: [85, 90, 93, 92, 95, 80],
+                    battleRecord: "Win rate 85%, outstanding performance in team battles",
+                    adaptability: "Obvious air advantage, special armor required for extreme temperature environments",
+                    analysis: "High-tech armor provides strong defense and diverse weapons, high skill strength but limited energy endurance"
+                },
+                captain: {
+                    name: "Captain America",
+                    stats: [88, 85, 91, 70, 82, 95],
+                    battleRecord: "Win rate 83%, good at defeating stronger opponents with weaker strength",
+                    adaptability: "Stable performance in all scenarios, no shortcomings in close combat",
+                    analysis: "Super Soldier physique brings strong endurance and combat skills, solid defense but lack of large-scale attack capabilities"
+                },
+                zhongli: {
+                    name: "Zhongli",
+                    stats: [95, 75, 99, 90, 94, 93],
+                    battleRecord: "Win rate 92%, almost undefeated",
+                    adaptability: "Invincible in land battles, average underwater ability",
+                    analysis: "Absolute defense and petrification control ability of the Geo Archon, extremely strong strength but speed is a clear shortcoming"
+                },
+                eren: {
+                    name: "Eren Yeager",
+                    stats: [94, 93, 92, 88, 97, 90],
+                    battleRecord: "Win rate 88%, amazing performance in key battles",
+                    adaptability: "Adaptable to all scenarios in Titan form, weak in human form",
+                    analysis: "Three Titan powers bring high burst and area damage, balanced offense and defense but easily emotional which affects judgment"
+                }
+            };
+
+            // 雷达图初始配置（标签已改为英文）
+            const ctx = document.getElementById('combatRadarChart').getContext('2d');
+            const radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Strength', 'Speed', 'Defense', 'Energy Manipulation', 'Skill Strength', 'Endurance'],
+                    datasets: [
+                        {
+                            label: 'Character 1',
+                            data: [0, 0, 0, 0, 0, 0],
+                            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            pointBackgroundColor: 'rgba(255, 99, 132, 1)',
+                            pointBorderColor: '#fff'
+                        },
+                        {
+                            label: 'Character 2',
+                            data: [0, 0, 0, 0, 0, 0],
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            pointBackgroundColor: 'rgba(54, 162, 235, 1)',
+                            pointBorderColor: '#fff'
+                        }
+                    ]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20
+                            }
+                        }
+                    },
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            // 对比按钮点击事件
+            document.getElementById('compareBtn').addEventListener('click', function() {
+                const char1Key = document.getElementById('char1').value;
+                const char2Key = document.getElementById('char2').value;
+                
+                const char1 = characterData[char1Key];
+                const char2 = characterData[char2Key];
+
+                if (!char1 || !char2) {
+                    document.getElementById('battleAnalysis').innerHTML = "Please select valid characters.";
+                    return;
+                }
+
+                // 更新雷达图数据
+                radarChart.data.datasets[0].label = char1.name;
+                radarChart.data.datasets[0].data = char1.stats;
+                radarChart.data.datasets[1].label = char2.name;
+                radarChart.data.datasets[1].data = char2.stats;
+                radarChart.update();
+
+                // 生成模拟对战分析
+                generateBattleAnalysis(char1, char2);
+            });
+
+            // 生成模拟对战分析文本（英文版本）
+            function generateBattleAnalysis(char1, char2) {
+                const [char1Strength, char1Speed, char1Defense, char1Energy, char1Skill, char1Endurance] = char1.stats;
+                const [char2Strength, char2Speed, char2Defense, char2Energy, char2Skill, char2Endurance] = char2.stats;
+                
+                let analysis = `<strong>${char1.name} VS ${char2.name}</strong><br><br>`;
+
+                // 速度对比
+                if (char1Speed - char2Speed >= 10) {
+                    analysis += `${char1.name} has a significant speed advantage (${char1Speed} vs ${char2Speed}) and can easily dodge most of ${char2.name}'s attacks;`;
+                } else if (char2Speed - char1Speed >= 10) {
+                    analysis += `${char2.name}'s speed is far beyond ${char1.name} (${char2Speed} vs ${char1Speed}), making it difficult for ${char1.name} to effectively hit the opponent;`;
+                } else {
+                    analysis += `There is little difference in speed between the two sides (${char1Speed} vs ${char2Speed}), and both can effectively capture the opponent's attack rhythm;`;
+                }
+
+                // 攻防对比
+                if (char1Strength > char2Defense + 5 && char1Skill > char2Defense + 5) {
+                    analysis += ` At the same time, ${char1.name}'s strength and skill strength both exceed ${char2.name}'s defense limit, and a single attack can cause heavy damage;`;
+                } else if (char2Strength > char1Defense + 5 && char2Skill > char1Defense + 5) {
+                    analysis += ` However, ${char2.name}'s attack strength has exceeded ${char1.name}'s defense limit, and ${char1.name} cannot withstand consecutive attacks;`;
+                } else {
+                    analysis += ` The offense and defense of both sides are in a balanced state, and it is necessary to find a breakthrough through skill combinations;`;
+                }
+
+                // 续航与环境
+                analysis += `<br><br>In terms of actual combat performance: ${char1.name} ${char1.battleRecord}, and ${char2.name} ${char2.battleRecord};`;
+                analysis += ` In terms of environmental adaptability, ${char1.name} ${char1.adaptability}, and ${char2.name} ${char2.adaptability}.`;
+
+                // 最终结论
+                const char1Total = char1.stats.reduce((a, b) => a + b);
+                const char2Total = char2.stats.reduce((a, b) => a + b);
+                
+                if (char1Total > char2Total + 15) {
+                    analysis += `<br><br><strong>Final Conclusion: ${char1.name} has an advantage in overall combat power, with a winning probability of approximately 75%-85%.</strong>`;
+                } else if (char2Total > char1Total + 15) {
+                    analysis += `<br><br><strong>Final Conclusion: ${char2.name} has an advantage in overall combat power, with a winning probability of approximately 75%-85%.</strong>`;
+                } else {
+                    analysis += `<br><br><strong>Final Conclusion: The combat power of both sides is close, with a winning probability of approximately 45%-55%. The outcome depends on the battlefield environment and the timing of skill activation.</strong>`;
+                }
+
+                // 显示分析结果
+                document.getElementById('battleAnalysis').innerHTML = analysis;
+            }
+
+            // 页面加载时默认对比鸣人和佐助
+            window.onload = function() {
+                const char1 = characterData['naruto'];
+                const char2 = characterData['sasuke'];
+                
+                radarChart.data.datasets[0].label = char1.name;
+                radarChart.data.datasets[0].data = char1.stats;
+                radarChart.data.datasets[1].label = char2.name;
+                radarChart.data.datasets[1].data = char2.stats;
+                radarChart.update();
+                
+                generateBattleAnalysis(char1, char2);
+            };
+        });
+    </script>
+</body>
+</html>
